@@ -7,39 +7,38 @@
 <meta name="claude:search" content="شاشة عرض لمكتب شركة صهوة تعمل بملء الشاشة. تعرض الساعة والتاريخ الهجري والميلادي ومواقيت الصلاة في جدة مع العد التنازلي للصلاة القادمة، وصور الأعمال ورسالة الشركة وشعارات الشركاء، مع موسيقى هادئة في الخلفية. تشبه شاشات الاستقبال في الفنادق والمساجد.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--navy:#1A365D;--navy2:#24497a;--gold:#D69A4C;--copper:#B2653F;--cream:#F1F4F8;--mute:#B9C6D8}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--navy) radial-gradient(ellipse 70% 80% at 62% 38%,#27497a 0%,#1d3c66 45%,#142c4d 100%) fixed}
-body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--cream);cursor:none}
+body{font-family:Alexandria,system-ui,sans-serif;color:var(--cream);cursor:none}
 .en{font-family:Montserrat,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;
   display:grid;grid-template-columns:1fr 860px;grid-template-rows:1fr 250px;gap:0 70px;padding:64px 80px 60px}
-#wm{position:absolute;right:420px;top:90px;height:900px;opacity:.03;pointer-events:none}
+#wm{position:absolute;right:-170px;top:250px;height:820px;opacity:.035;pointer-events:none}
 
 /* right column: logo, clock, dates, next prayer */
 #info{display:flex;flex-direction:column;align-items:flex-start;padding-top:6px}
-#logo{height:118px;display:block}
-#line{color:var(--mute);font-size:25px;margin-top:20px;letter-spacing:.2px}
-#clock{display:flex;align-items:baseline;gap:22px;margin-top:50px}
+#logo{height:142px;display:block}
+#line{color:var(--mute);font-size:22px;margin-top:18px;letter-spacing:.2px}
+#clock{display:flex;align-items:baseline;gap:22px;margin-top:36px}
 #hm{font:300 214px/0.9 Montserrat,sans-serif;letter-spacing:-4px;font-variant-numeric:tabular-nums}
 #side{display:flex;flex-direction:column;align-items:center;gap:10px}
 #ss{font:400 52px/1 Montserrat,sans-serif;color:var(--copper);font-variant-numeric:tabular-nums}
 #ap{font-size:34px;font-weight:500;color:var(--mute);line-height:1}
-#dates{margin-top:34px;display:flex;align-items:center;gap:26px;font-size:38px;font-weight:500}
+#dates{margin-top:30px;display:flex;align-items:center;gap:22px;font-size:32px;font-weight:500;white-space:nowrap}
 #day{color:var(--gold);font-weight:700}
 .dot{width:8px;height:8px;background:var(--copper);transform:rotate(45deg)}
 #greg{color:var(--mute);font-weight:400}
-#next{margin-top:auto;display:flex;align-items:center;gap:30px;border-right:5px solid var(--copper);padding:8px 26px 8px 0}
+#next{margin-top:auto;display:flex;align-items:center;gap:30px;background:rgba(185,198,216,.09);border:1px solid rgba(185,198,216,.14);border-radius:22px;padding:18px 34px}
 #nl{font-size:30px;color:var(--mute)}
 #nn{font-size:54px;font-weight:700;line-height:1.15}
 #cd{font:500 66px/1 Montserrat,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
-#next.now #cd{font:700 46px/1.2 "IBM Plex Sans Arabic",sans-serif}
+#next.now #cd{font:700 46px/1.2 Alexandria,sans-serif}
 
 /* left column: slideshow */
-#show{position:relative;overflow:hidden;background:#132a49;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-#show::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--gold);z-index:5}
+#show{position:relative;overflow:hidden;border-radius:28px;background:#132a49;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .sl.on{opacity:1}
 .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.0);transition:transform 10s linear}
@@ -56,17 +55,17 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--cream);
 .par h2{font-size:50px;font-weight:700;margin-bottom:4px}
 .par h3{font-size:24px;font-weight:400;color:#5a6f8f;margin-bottom:26px}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.grid div{width:calc(25% - 12px);background:#fff;height:108px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(26,54,93,.12);border-bottom:3px solid var(--copper)}
+.grid div{width:calc(25% - 12px);background:#fff;border-radius:14px;height:108px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(26,54,93,.12);border-bottom:3px solid var(--copper)}
 .grid img{max-width:88%;max-height:92px}
 
 /* bottom band: prayer times */
 #prayers{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:44px}
-.pr{background:rgba(255,255,255,.055);border-top:3px solid var(--copper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .6s,color .6s}
+.pr{background:rgba(185,198,216,.09);border-radius:22px;border:1px solid rgba(185,198,216,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .6s,color .6s}
 .pr span{font-size:34px;font-weight:600}
 .pr b{font:500 56px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
-.pr b i{font:500 24px "IBM Plex Sans Arabic",sans-serif;font-style:normal;color:var(--mute);margin-right:8px}
+.pr b i{font:500 24px Alexandria,sans-serif;font-style:normal;color:var(--mute);margin-right:8px}
 .pr.past{opacity:.5}
-.pr.nx{background:var(--gold);color:var(--navy);border-top-color:var(--gold);opacity:1}
+.pr.nx{background:var(--gold);color:var(--navy);border-color:var(--gold);opacity:1;box-shadow:0 18px 40px rgba(214,154,76,.28)}
 .pr.nx b i{color:var(--navy)}
 .pr.sun span{color:var(--mute)}
 
@@ -78,9 +77,9 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--cream);
 </head>
 <body>
 <div id="stage">
-  <img id="wm" src="a/shield.png" alt="">
+  <img id="wm" src="a/icon-new.png" alt="">
   <section id="info">
-    <img id="logo" src="a/logo-white.png" alt="صهوة SAHWAH">
+    <img id="logo" src="a/logo-new.png" alt="صهوة SAHWAH">
     <div id="line">تشغيل وصيانة · أعمال النظافة · خدمات مساندة</div>
     <div id="clock"><div id="hm" class="en">--:--</div><div id="side"><div id="ss" class="en">--</div><div id="ap"></div></div></div>
     <div id="dates"><span id="day"></span><i class="dot"></i><span id="hijri"></span><i class="dot"></i><span id="greg"></span></div>
@@ -89,6 +88,7 @@ body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--cream);
   <section id="show"></section>
   <section id="prayers"></section>
   <audio id="music" src="a/lounge.wav" loop autoplay preload="auto"></audio>
+  <audio id="adhan" src="a/adhan.mp3" preload="auto"></audio>
   <div id="tap">اضغط في أي مكان لتشغيل الموسيقى وملء الشاشة</div>
 </div>
 <script src="prayer.js"></script>
@@ -144,7 +144,9 @@ function buildDay(now) {
   $('greg').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: ZONE, day: 'numeric', month: 'long', year: 'numeric' }).format(now) + ' م';
 }
 
-const NOW_WINDOW = 15 / 60;   // show "حان الآن" for 15 minutes after the adhan
+const NOW_WINDOW = 25 / 60;   // after the adhan: show "حان الآن" and keep the music silent for 25 minutes
+const PRE_WINDOW = 10 / 60;   // music goes silent 10 minutes before each adhan
+let adhanPlayed = '';
 let quiet = false;
 function tick() {
   const now = new Date(), p = partsOf(now);
@@ -173,7 +175,15 @@ function tick() {
     const s = Math.max(0, Math.round((target - h) * 3600));
     $('cd').textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
   }
-  setQuiet(!!justNow);
+  const soon = prs.some(x => h >= today[x] - PRE_WINDOW && h < today[x]);
+  setQuiet(!!justNow || soon);
+
+  // play the Haram adhan right on time (once per prayer)
+  const due = prs.find(x => h >= today[x] && h < today[x] + 2 / 60);
+  if (due && adhanPlayed !== dayKey + due) {
+    adhanPlayed = dayKey + due;
+    const a = $('adhan'); a.currentTime = 0; a.volume = 1; a.play().catch(() => {});
+  }
 }
 
 /* ---------- background music: looping <audio> (kiosk browsers can autoplay it), quiet during prayer time ---------- */
@@ -182,6 +192,8 @@ let vol = 0, want = VOL;
 music.volume = 0;
 setInterval(() => { vol += Math.max(-0.02, Math.min(0.02, want - vol)); music.volume = Math.max(0, Math.min(1, vol)); }, 100);
 function setQuiet(q) { if (q === quiet) return; quiet = q; want = q ? 0 : VOL; }
+// keep the adhan file ready; with no file the page simply skips it
+$('adhan').addEventListener('error', () => {});
 function startAudio() {
   const p = music.play();
   if (p && p.then) p.then(() => $('tap').classList.remove('show')).catch(() => $('tap').classList.add('show'));
