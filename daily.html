@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاشة صهوة اليومية</title>
+<meta name="claude:search" content="شاشة عرض لمكتب شركة صهوة تعمل بملء الشاشة. تعرض الساعة والتاريخ الهجري والميلادي ومواقيت الصلاة في جدة مع العد التنازلي للصلاة القادمة، وصور الأعمال ورسالة الشركة وشعارات الشركاء، مع موسيقى هادئة في الخلفية. تشبه شاشات الاستقبال في الفنادق والمساجد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#1A365D;--navy2:#24497a;--gold:#D69A4C;--copper:#B2653F;--cream:#F1F4F8;--mute:#B9C6D8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--navy) radial-gradient(ellipse 70% 80% at 62% 38%,#27497a 0%,#1d3c66 45%,#142c4d 100%) fixed}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--cream);cursor:none}
+.en{font-family:Montserrat,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;
+  display:grid;grid-template-columns:1fr 860px;grid-template-rows:1fr 250px;gap:0 70px;padding:64px 80px 60px}
+#wm{position:absolute;right:420px;top:90px;height:900px;opacity:.03;pointer-events:none}
+
+/* right column: logo, clock, dates, next prayer */
+#info{display:flex;flex-direction:column;align-items:flex-start;padding-top:6px}
+#logo{height:118px;display:block}
+#line{color:var(--mute);font-size:25px;margin-top:20px;letter-spacing:.2px}
+#clock{display:flex;align-items:baseline;gap:22px;margin-top:50px}
+#hm{font:300 214px/0.9 Montserrat,sans-serif;letter-spacing:-4px;font-variant-numeric:tabular-nums}
+#side{display:flex;flex-direction:column;align-items:center;gap:10px}
+#ss{font:400 52px/1 Montserrat,sans-serif;color:var(--copper);font-variant-numeric:tabular-nums}
+#ap{font-size:34px;font-weight:500;color:var(--mute);line-height:1}
+#dates{margin-top:34px;display:flex;align-items:center;gap:26px;font-size:38px;font-weight:500}
+#day{color:var(--gold);font-weight:700}
+.dot{width:8px;height:8px;background:var(--copper);transform:rotate(45deg)}
+#greg{color:var(--mute);font-weight:400}
+#next{margin-top:auto;display:flex;align-items:center;gap:30px;border-right:5px solid var(--copper);padding:8px 26px 8px 0}
+#nl{font-size:30px;color:var(--mute)}
+#nn{font-size:54px;font-weight:700;line-height:1.15}
+#cd{font:500 66px/1 Montserrat,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+#next.now #cd{font:700 46px/1.2 "IBM Plex Sans Arabic",sans-serif}
+
+/* left column: slideshow */
+#show{position:relative;overflow:hidden;background:#132a49;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#show::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:var(--gold);z-index:5}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.sl.on{opacity:1}
+.ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.0);transition:transform 10s linear}
+.ph.on img{transform:scale(1.07)}
+.ph::before{content:"";position:absolute;inset:55% 0 0 0;background:linear-gradient(transparent,rgba(16,34,60,.92));z-index:1}
+.cap{position:absolute;right:40px;bottom:40px;z-index:2}
+.cap small{display:block;font:500 20px Montserrat,sans-serif;letter-spacing:5px;color:var(--gold);direction:ltr;text-align:right;margin-bottom:6px}
+.cap b{font-size:46px;font-weight:700}
+.msg{background:linear-gradient(160deg,#24497a,#1A365D);padding:70px 60px;display:flex;flex-direction:column;justify-content:center}
+.msg h2{color:var(--gold);font-size:64px;font-weight:700;margin-bottom:30px}
+.msg p{font-size:40px;line-height:1.75;font-weight:500;border-right:5px solid var(--gold);padding-right:28px}
+.msg p em{font-style:normal;color:var(--gold)}
+.par{background:var(--cream);padding:46px 44px;color:var(--navy)}
+.par h2{font-size:50px;font-weight:700;margin-bottom:4px}
+.par h3{font-size:24px;font-weight:400;color:#5a6f8f;margin-bottom:26px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.grid div{width:calc(25% - 12px);background:#fff;height:108px;display:grid;place-items:center;box-shadow:0 6px 16px rgba(26,54,93,.12);border-bottom:3px solid var(--copper)}
+.grid img{max-width:88%;max-height:92px}
+
+/* bottom band: prayer times */
+#prayers{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:44px}
+.pr{background:rgba(255,255,255,.055);border-top:3px solid var(--copper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .6s,color .6s}
+.pr span{font-size:34px;font-weight:600}
+.pr b{font:500 56px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.pr b i{font:500 24px "IBM Plex Sans Arabic",sans-serif;font-style:normal;color:var(--mute);margin-right:8px}
+.pr.past{opacity:.5}
+.pr.nx{background:var(--gold);color:var(--navy);border-top-color:var(--gold);opacity:1}
+.pr.nx b i{color:var(--navy)}
+.pr.sun span{color:var(--mute)}
+
+#tap{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:20;background:rgba(26,54,93,.92);border:1px solid var(--gold);
+  color:var(--cream);font-size:24px;padding:12px 30px;display:none;cursor:pointer}
+#tap.show{display:block}
+@media (prefers-reduced-motion:reduce){.ph.on img{transform:none}.sl{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="wm" src="a/shield.png" alt="">
+  <section id="info">
+    <img id="logo" src="a/logo-white.png" alt="صهوة SAHWAH">
+    <div id="line">تشغيل وصيانة · أعمال النظافة · خدمات مساندة</div>
+    <div id="clock"><div id="hm" class="en">--:--</div><div id="side"><div id="ss" class="en">--</div><div id="ap"></div></div></div>
+    <div id="dates"><span id="day"></span><i class="dot"></i><span id="hijri"></span><i class="dot"></i><span id="greg"></span></div>
+    <div id="next"><div><div id="nl">الصلاة القادمة</div><div id="nn"></div></div><div id="cd" class="en"></div></div>
+  </section>
+  <section id="show"></section>
+  <section id="prayers"></section>
+  <audio id="music" src="a/lounge.wav" loop autoplay preload="auto"></audio>
+  <div id="tap">اضغط في أي مكان لتشغيل الموسيقى وملء الشاشة</div>
+</div>
+<script src="prayer.js"></script>
+<script>
+{
+const LAT = 21.4858, LNG = 39.1925, TZ = 3, ZONE = 'Asia/Riyadh';
+const $ = id => document.getElementById(id);
+
+/* ---------- fit the 1920x1080 stage to any screen ---------- */
+const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); $('stage').style.transform = `translate(-50%,-50%) scale(${s})`; };
+addEventListener('resize', fit); fit();
+
+/* ---------- slideshow ---------- */
+const IMG = { work: i => `a/work${i}.jpg`, p: i => `a/p${i}.png` };
+const works = ['مكافحة الحشرات والآفات','أعمال الخرسانة والإنشاءات','التشغيل والصيانة الكهربائية','تنسيق المواقع والأعمال المدنية','المعدات والتحميل والتنزيل','الأعمال الصناعية','تنظيف الواجهات والمباني'];
+const slides = works.map((c, i) => ({ ms: 9000, html: `<div class="sl ph"><img src="${IMG.work(i)}" alt=""><div class="cap"><small>OUR WORK</small><b>${c}</b></div></div>` }));
+const msg = { ms: 15000, html: `<div class="sl msg"><h2>رسالتنا</h2><p>استمدّت صهوة قيمها من الخيل العربي الأصيل؛ فبقوتها وأصالتها وشجاعتها تمثّل رمزًا شامخًا لها، وتسعى بطموحها وتقدّمها المستمر نحو <em>التميّز وبلوغ القمة.</em></p></div>` };
+const par = { ms: 15000, html: `<div class="sl par"><h2>شركاء النجاح</h2><h3>نعتز بثقة نخبة من الجهات والشركات الرائدة</h3><div class="grid">${Array.from({length:14},(_, i) => `<div><img src="${IMG.p(i)}" alt=""></div>`).join('')}</div></div>` };
+const order = [...slides.slice(0, 4), msg, ...slides.slice(4), par];
+$('show').innerHTML = order.map(s => s.html).join('');
+const els = [...$('show').children];
+let cur = -1;
+const nextSlide = () => {
+  if (cur >= 0) els[cur].classList.remove('on');
+  cur = (cur + 1) % els.length;
+  els[cur].classList.add('on');
+  setTimeout(nextSlide, order[cur].ms);
+};
+nextSlide();
+
+/* ---------- time helpers (always Saudi time, whatever the device zone) ---------- */
+const partsOf = d => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
+  .formatToParts(d).filter(p => p.type !== 'literal').map(p => [p.type, +p.value]));
+const hijriMonth = d => +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { timeZone: ZONE, month: 'numeric' }).format(d);
+const pad = n => String(n).padStart(2, '0');
+const fmt12 = h => { let m = Math.round(h * 60) % 1440; const H = Math.floor(m / 60), M = m % 60; return { t: `${(H % 12) || 12}:${pad(M)}`, ap: H < 12 ? 'ص' : 'م' }; };
+
+const names = { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
+const keys = Object.keys(names);
+let dayKey = '', today = null, tomorrowFajr = 0, isFriday = false;
+
+function buildDay(now) {
+  const p = partsOf(now);
+  const ramadan = hijriMonth(now) === 9;
+  today = prayerTimes(p.year, p.month, p.day, LAT, LNG, TZ, ramadan);
+  const t = new Date(Date.UTC(p.year, p.month - 1, p.day + 1));
+  tomorrowFajr = prayerTimes(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(), LAT, LNG, TZ, ramadan).fajr;
+  isFriday = new Intl.DateTimeFormat('en', { timeZone: ZONE, weekday: 'short' }).format(now) === 'Fri';
+  $('prayers').innerHTML = keys.map(k => { const f = fmt12(today[k]);
+    return `<div class="pr${k === 'sunrise' ? ' sun' : ''}" id="pr-${k}"><span>${k === 'dhuhr' && isFriday ? 'الجمعة' : names[k]}</span><b class="en">${f.t}<i>${f.ap}</i></b></div>`; }).join('');
+  $('day').textContent = new Intl.DateTimeFormat('ar-SA', { timeZone: ZONE, weekday: 'long' }).format(now);
+  $('hijri').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { timeZone: ZONE, day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  $('greg').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { timeZone: ZONE, day: 'numeric', month: 'long', year: 'numeric' }).format(now) + ' م';
+}
+
+const NOW_WINDOW = 15 / 60;   // show "حان الآن" for 15 minutes after the adhan
+let quiet = false;
+function tick() {
+  const now = new Date(), p = partsOf(now);
+  const k = `${p.year}-${p.month}-${p.day}`;
+  if (k !== dayKey) { dayKey = k; buildDay(now); }
+  const h = p.hour + p.minute / 60 + p.second / 3600;
+  $('hm').textContent = `${(p.hour % 12) || 12}:${pad(p.minute)}`;
+  $('ss').textContent = pad(p.second);
+  $('ap').textContent = p.hour < 12 ? 'صباحًا' : 'مساءً';
+
+  const prs = keys.filter(x => x !== 'sunrise');
+  let nk = prs.find(x => today[x] > h), target = nk ? today[nk] : tomorrowFajr + 24;
+  if (!nk) nk = 'fajr';
+  const justNow = prs.find(x => h >= today[x] && h < today[x] + NOW_WINDOW);
+  const label = x => x === 'dhuhr' && isFriday ? 'الجمعة' : names[x];
+
+  keys.forEach(x => { const e = $('pr-' + x); if (!e) return;
+    e.classList.toggle('past', today[x] <= h && x !== justNow && x !== nk);
+    e.classList.toggle('nx', justNow ? x === justNow : x === nk); });
+
+  if (justNow) {
+    $('next').classList.add('now'); $('nl').textContent = 'حان الآن وقت صلاة'; $('nn').textContent = label(justNow); $('cd').textContent = '';
+  } else {
+    $('next').classList.remove('now');
+    $('nl').textContent = 'الصلاة القادمة'; $('nn').textContent = label(nk);
+    const s = Math.max(0, Math.round((target - h) * 3600));
+    $('cd').textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+  }
+  setQuiet(!!justNow);
+}
+
+/* ---------- background music: looping <audio> (kiosk browsers can autoplay it), quiet during prayer time ---------- */
+const music = $('music'), VOL = 0.8;
+let vol = 0, want = VOL;
+music.volume = 0;
+setInterval(() => { vol += Math.max(-0.02, Math.min(0.02, want - vol)); music.volume = Math.max(0, Math.min(1, vol)); }, 100);
+function setQuiet(q) { if (q === quiet) return; quiet = q; want = q ? 0 : VOL; }
+function startAudio() {
+  const p = music.play();
+  if (p && p.then) p.then(() => $('tap').classList.remove('show')).catch(() => $('tap').classList.add('show'));
+}
+music.addEventListener('playing', () => $('tap').classList.remove('show'));
+const onUser = () => {
+  startAudio();
+  const d = document.documentElement;
+  if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {});
+};
+addEventListener('pointerdown', onUser);
+addEventListener('keydown', e => {
+  if (e.key === 'm' || e.key === 'M' || e.key === 'ى') { music.paused ? music.play().catch(() => {}) : music.pause(); }
+  else onUser();
+});
+
+
+/* ---------- auto-update: reload when a new version is pushed ---------- */
+let ver = null;
+const checkVer = () => fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(v => {
+  if (!v) return; v = v.trim();
+  if (ver === null) ver = v; else if (v !== ver) location.reload();
+}).catch(() => {});
+checkVer(); setInterval(checkVer, 5 * 60 * 1000);
+tick(); setInterval(tick, 1000);
+startAudio();
+}
+</script>
+</body>
+</html>
