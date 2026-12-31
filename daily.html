@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--navy:#1A365D;--navy2:#24497a;--gold:#D69A4C;--copper:#B2653F;--cream:#F1F4F8;--mute:#B9C6D8}
+:root{color-scheme:light;--navy:#1A365D;--navy2:#24497a;--gold:#D69A4C;--copper:#B2653F;--cream:#1A365D;--mute:#5b6f8c;--ivory:#F8F4EA}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:var(--navy) radial-gradient(ellipse 70% 80% at 62% 38%,#27497a 0%,#1d3c66 45%,#142c4d 100%) fixed}
+html,body{height:100%;overflow:hidden;background:var(--ivory) radial-gradient(ellipse 70% 80% at 62% 38%,#fdfaf3 0%,#F8F4EA 55%,#f0eadb 100%) fixed}
 body{font-family:Alexandria,system-ui,sans-serif;color:var(--cream);cursor:none}
 .en{font-family:Montserrat,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;
@@ -28,17 +28,17 @@ body{font-family:Alexandria,system-ui,sans-serif;color:var(--cream);cursor:none}
 #ss{font:400 52px/1 Montserrat,sans-serif;color:var(--copper);font-variant-numeric:tabular-nums}
 #ap{font-size:34px;font-weight:500;color:var(--mute);line-height:1}
 #dates{margin-top:30px;display:flex;align-items:center;gap:22px;font-size:32px;font-weight:500;white-space:nowrap}
-#day{color:var(--gold);font-weight:700}
+#day{color:var(--copper);font-weight:700}
 .dot{width:8px;height:8px;background:var(--copper);transform:rotate(45deg)}
 #greg{color:var(--mute);font-weight:400}
-#next{margin-top:auto;display:flex;align-items:center;gap:30px;background:rgba(185,198,216,.09);border:1px solid rgba(185,198,216,.14);border-radius:22px;padding:18px 34px}
+#next{margin-top:auto;display:flex;align-items:center;gap:30px;background:#fff;border:1px solid rgba(26,54,93,.08);box-shadow:0 14px 34px rgba(26,54,93,.08);border-radius:22px;padding:18px 34px}
 #nl{font-size:30px;color:var(--mute)}
 #nn{font-size:54px;font-weight:700;line-height:1.15}
-#cd{font:500 66px/1 Montserrat,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums}
+#cd{font:500 66px/1 Montserrat,sans-serif;color:var(--copper);font-variant-numeric:tabular-nums}
 #next.now #cd{font:700 46px/1.2 Alexandria,sans-serif}
 
 /* left column: slideshow */
-#show{position:relative;overflow:hidden;border-radius:28px;background:#132a49;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#show{position:relative;overflow:hidden;border-radius:28px;background:#132a49;box-shadow:0 30px 60px rgba(26,54,93,.22)}
 .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .sl.on{opacity:1}
 .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.0);transition:transform 10s linear}
@@ -46,12 +46,12 @@ body{font-family:Alexandria,system-ui,sans-serif;color:var(--cream);cursor:none}
 .ph::before{content:"";position:absolute;inset:55% 0 0 0;background:linear-gradient(transparent,rgba(16,34,60,.92));z-index:1}
 .cap{position:absolute;right:40px;bottom:40px;z-index:2}
 .cap small{display:block;font:500 20px Montserrat,sans-serif;letter-spacing:5px;color:var(--gold);direction:ltr;text-align:right;margin-bottom:6px}
-.cap b{font-size:46px;font-weight:700}
+.cap b{font-size:46px;font-weight:700;color:#F1F4F8}
 .msg{background:linear-gradient(160deg,#24497a,#1A365D);padding:70px 60px;display:flex;flex-direction:column;justify-content:center}
 .msg h2{color:var(--gold);font-size:64px;font-weight:700;margin-bottom:30px}
-.msg p{font-size:40px;line-height:1.75;font-weight:500;border-right:5px solid var(--gold);padding-right:28px}
+.msg p{color:#F1F4F8;font-size:40px;line-height:1.75;font-weight:500;border-right:5px solid var(--gold);padding-right:28px}
 .msg p em{font-style:normal;color:var(--gold)}
-.par{background:var(--cream);padding:46px 44px;color:var(--navy)}
+.par{background:#F1F4F8;padding:46px 44px;color:var(--navy)}
 .par h2{font-size:50px;font-weight:700;margin-bottom:4px}
 .par h3{font-size:24px;font-weight:400;color:#5a6f8f;margin-bottom:26px}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
@@ -60,7 +60,7 @@ body{font-family:Alexandria,system-ui,sans-serif;color:var(--cream);cursor:none}
 
 /* bottom band: prayer times */
 #prayers{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:44px}
-.pr{background:rgba(185,198,216,.09);border-radius:22px;border:1px solid rgba(185,198,216,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .6s,color .6s}
+.pr{background:#fff;border-radius:22px;border:1px solid rgba(26,54,93,.08);box-shadow:0 10px 26px rgba(26,54,93,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:background .6s,color .6s}
 .pr span{font-size:34px;font-weight:600}
 .pr b{font:500 56px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
 .pr b i{font:500 24px Alexandria,sans-serif;font-style:normal;color:var(--mute);margin-right:8px}
@@ -69,7 +69,7 @@ body{font-family:Alexandria,system-ui,sans-serif;color:var(--cream);cursor:none}
 .pr.nx b i{color:var(--navy)}
 .pr.sun span{color:var(--mute)}
 
-#tap{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:20;background:rgba(26,54,93,.92);border:1px solid var(--gold);
+#tap{color:#F1F4F8!important;position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:20;background:rgba(26,54,93,.92);border:1px solid var(--gold);
   color:var(--cream);font-size:24px;padding:12px 30px;display:none;cursor:pointer}
 #tap.show{display:block}
 @media (prefers-reduced-motion:reduce){.ph.on img{transform:none}.sl{transition:none}}
@@ -77,9 +77,9 @@ body{font-family:Alexandria,system-ui,sans-serif;color:var(--cream);cursor:none}
 </head>
 <body>
 <div id="stage">
-  <img id="wm" src="a/icon-new.png" alt="">
+  <img id="wm" src="a/icon-new-navy.png" alt="">
   <section id="info">
-    <img id="logo" src="a/logo-new.png" alt="صهوة SAHWAH">
+    <img id="logo" src="a/logo-new-navy.png" alt="صهوة SAHWAH">
     <div id="line">تشغيل وصيانة · أعمال النظافة · خدمات مساندة</div>
     <div id="clock"><div id="hm" class="en">--:--</div><div id="side"><div id="ss" class="en">--</div><div id="ap"></div></div></div>
     <div id="dates"><span id="day"></span><i class="dot"></i><span id="hijri"></span><i class="dot"></i><span id="greg"></span></div>
